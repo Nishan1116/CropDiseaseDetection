@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crop Disease Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3fdfd, #ffe6fa);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      background: #2e7d32;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .navbar a:hover { opacity: 0.85; transform: scale(1.05); }
+    .navbar .logout {
+      background: #d32f2f;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Container */
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      padding: 50px;
+      max-width: 850px;
+      width: 100%;
+      margin-top: 100px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    p.subtitle {
+      font-size: 16px;
+      margin-bottom: 35px;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Form */
+    form {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input[type="file"] {
+      display: block;
+      margin: 20px auto;
+      font-size: 15px;
+      border: 2px dashed #2e7d32;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f6fff6;
+      cursor: pointer;
+      transition: border 0.3s;
+    }
+
+    input[type="file"]:hover {
+      border-color: #1b5e20;
+    }
+
+    button {
+      padding: 14px 32px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #256628;
+      transform: translateY(-2px);
+    }
+
+    /* Results */
+    .result {
+      margin-top: 30px;
+      padding: 25px;
+      border-left: 6px solid #2e7d32;
+      background: #f9fff8;
+      border-radius: 14px;
+      text-align: left;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .result p {
+      margin-bottom: 14px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .result strong {
+      color: #2e7d32;
+    }
+
+    .image-preview {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .image-preview img {
+      max-width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      transition: transform 0.3s;
+    }
+
+    .image-preview img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Info Cards */
+    .info-section {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: #f9fff9;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .info-card:hover { transform: translateY(-3px); }
+
+    .info-card h3 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      margin-top: 45px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+
+  <script>
+    function showPreview(event) {
+      const preview = document.getElementById('preview-img');
+      preview.src = URL.createObjectURL(event.target.files[0]);
+      preview.style.display = 'block';
+      const resultBox = document.getElementById('result-box');
+      if (resultBox) resultBox.style.display = 'none';
+      const previousImage = document.getElementById('predicted-img-container');
+      if (previousImage) previousImage.style.display = 'none';
+    }
+  </script>
+</head>
+<body>
+  <div class="navbar">
+  <a href="{{ url_for('index') }}">🏠 Home</a>
+  {% if username != "Guest" %}
+    <a href="{{ url_for('history') }}">👤 {{ username }}</a>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  {% else %}
+    <span>👤 Guest</span>
+    <a href="{{ url_for('login') }}">Login</a>
+  {% endif %}
+</div>
+
+  <div class="container">
+    <h1>🌿 Crop Disease Detection</h1>
+    <p class="subtitle">Upload a crop image and let AI detect diseases with treatment suggestions.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" onchange="showPreview(event)" required>
+      <button type="submit">🔍 Predict</button>
+    </form>
+
+    <div class="image-preview">
+      <img id="preview-img" style="display:none;" />
+    </div>
+
+    {% if prediction %}
+      <div class="result" id="result-box">
+        <p><strong>🦠 Disease Detected:</strong> {{ prediction }}</p>
+        <p><strong>📊 Confidence:</strong> {{ confidence|round(2) }}%</p>
+        {% if treatment %}<p><strong>💊 Treatment:</strong> {{ treatment }}</p>{% endif %}
+        <p><strong>🕒 Time:</strong> {{ timestamp }}</p>
+      </div>
+      <div class="image-preview" id="predicted-img-container">
+        <img src="{{ url_for('static', filename='uploads/' + image) }}">
+      </div>
+    {% endif %}
+
+    <!-- Extra info cards -->
+    <div class="info-section">
+      <div class="info-card">
+        <h3>⚡ Fast Detection</h3>
+        <p>Get instant disease predictions powered by MobileNetV2 deep learning.</p>
+      </div>
+      <div class="info-card">
+        <h3>🎯 High Accuracy</h3>
+        <p>Trained on large datasets of crop images to ensure reliable results.</p>
+      </div>
+      <div class="info-card">
+        <h3>💊 Smart Suggestions</h3>
+        <p>Receive treatment advice to help protect and cure your crops.</p>
+      </div>
+      <div class="info-card">
+        <h3>🌱 Farmer Friendly</h3>
+        <p>Simple interface designed for farmers and agricultural experts.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Powered by Deep Learning | Model: MobileNetV2 | © 2025 CropGuard AI
+    </div>
+  </div>
+</body>
+</html>

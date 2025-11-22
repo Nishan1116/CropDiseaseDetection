@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>History | CropGuard AI</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3fdfd, #ffe6fa);
+      padding: 20px;
+      margin: 0;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #2e7d32;
+      padding: 15px 30px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: white;
+      margin-left: 25px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .navbar a:hover { opacity: 0.85; transform: scale(1.05); }
+
+    .navbar a.logout {
+      background: #d32f2f;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin: 10px 0 25px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    /* Search/filter bar */
+    .search-bar {
+      max-width: 400px;
+      margin: 0 auto 20px;
+      display: flex;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .search-bar button {
+      background: #2e7d32;
+      border: none;
+      color: #fff;
+      padding: 0 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-bar button:hover { background: #256628; }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #2e7d32;
+      color: white;
+      font-size: 15px;
+    }
+
+    tr:nth-child(even) { background: #fdfdfd; }
+    tr:hover { background: #f5fff6; }
+
+    img {
+      max-width: 100px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    img:hover { transform: scale(1.05); }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+<div class="navbar">
+  <a href="{{ url_for('index') }}">🏠 Home</a>
+  {% if username %}
+    <a href="{{ url_for('history') }}">👤 {{ username }}</a>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  {% endif %}
+</div>
+
+  <h2>📜 Scan History for {{ session['username'] }}</h2>
+
+  <!-- Search bar (client-side filter with JS) -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Search disease, treatment or date...">
+    <button onclick="filterTable()">Search</button>
+  </div>
+
+  <table id="historyTable">
+    <tr>
+      <th>Image</th>
+      <th>Disease</th>
+      <th>Confidence</th>
+      <th>Treatment</th>
+      <th>Date</th>
+    </tr>
+    {% for img, pred, conf, treat, time in records %}
+    <tr>
+      <td><img src="{{ url_for('static', filename='uploads/' + img) }}"></td>
+      <td>{{ pred }}</td>
+      <td>{{ conf|round(2) }}%</td>
+      <td>{{ treat }}</td>
+      <td>{{ time }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="footer">
+    🌱 CropGuard AI | Powered by Deep Learning | © 2025
+  </div>
+
+  <script>
+    function filterTable() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#historyTable tr:not(:first-child)");
+
+      rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | CropGuard AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #c9ffbf, #ffafbd); 
+            display:flex; 
+            justify-content:center; 
+            align-items:center; 
+            height:100vh; 
+            margin:0;
+        }
+        .container { 
+            background:#fff; 
+            padding:40px; 
+            border-radius:16px; 
+            box-shadow:0 6px 24px rgba(0,0,0,0.15); 
+            width:350px; 
+            text-align:center; 
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        h2 { 
+            margin-bottom:20px; 
+            color:#333; 
+            font-size:24px;
+        }
+        input { 
+            width:100%; 
+            padding:12px; 
+            margin:12px 0; 
+            border-radius:8px; 
+            border:1px solid #ccc; 
+            transition: all 0.3s ease;
+            font-size:14px;
+        }
+        input:focus { 
+            border-color:#4CAF50; 
+            outline:none; 
+            box-shadow:0 0 6px rgba(76, 175, 80, 0.3); 
+        }
+        button { 
+            width:100%; 
+            padding:14px; 
+            background:#4CAF50; 
+            border:none; 
+            border-radius:8px; 
+            color:white; 
+            font-size:16px; 
+            font-weight:bold; 
+            cursor:pointer; 
+            transition: background 0.3s ease;
+        }
+        button:hover { background:#45a049; }
+        p { 
+            margin-top:15px; 
+            font-size:14px; 
+        }
+        a { 
+            color:#4CAF50; 
+            text-decoration:none; 
+            font-weight:bold; 
+        }
+        a:hover { text-decoration:underline; }
+        .msg { 
+            color:red; 
+            font-size:14px; 
+            margin-top:12px; 
+        }
+        @keyframes fadeIn {
+            from { opacity:0; transform:translateY(20px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 Register</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+    </div>
+</body>
+</html>

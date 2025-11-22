@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | CropGuard AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #c9ffbf, #ffafbd);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 45px 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      width: 360px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #2e7d32;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 22px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-sizing: border-box; /* ✅ Fix to prevent overflow */
+    }
+
+    .input-group input:focus {
+      border-color: #2e7d32;
+      box-shadow: 0 0 6px rgba(46,125,50,0.3);
+      outline: none;
+    }
+
+    .input-group span {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #666;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 5px;
+      box-sizing: border-box; /* ✅ keeps button aligned */
+    }
+
+    button:hover {
+      background: #256628;
+      transform: translateY(-2px);
+    }
+
+    p {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    p a {
+      color: #2e7d32;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    p a:hover { text-decoration: underline; }
+
+    .msg {
+      color: red;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🌿 CropGuard AI</div>
+    <h2>🔑 Login</h2>
+    <form method="POST">
+      <div class="input-group">
+        <input type="text" name="username" placeholder="Username" required>
+        <span>👤</span>
+      </div>
+      <div class="input-group">
+        <input type="password" name="password" placeholder="Password" required>
+        <span>🔒</span>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="{{ url_for('register') }}">Register</a></p>
+    {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+    <div class="footer">© 2025 CropGuard AI</div>
+  </div>
+</body>
+</html>
